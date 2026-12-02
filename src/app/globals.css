@@ -1,26 +1,171 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --satin-light: #d9c9b6;
+  --satin-mid: #cfbeaa;
+  --satin-dark: #c4b19c;
+  --ivory: #f4ece0;
+  --ivory-deep: #ebe0cf;
+  --burgundy-deep: #5a1627;
+  --burgundy-rich: #6b1d2e;
+  --burgundy-muted: rgba(90, 22, 39, 0.78);
+  --antique-gold: #b89a62;
+  --candle-glow: #ffe2a8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-lato), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
+  --color-satin-light: var(--satin-light);
+  --color-satin-dark: var(--satin-dark);
+  --color-ivory: var(--ivory);
+  --color-burgundy: var(--burgundy-deep);
+  --color-burgundy-rich: var(--burgundy-rich);
+  --color-gold: var(--antique-gold);
+  --color-glow: var(--candle-glow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #a9937c;
+  color: var(--burgundy-deep);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #a9937c;
+  color: var(--burgundy-deep);
+  font-family: var(--font-lato), "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Luxury champagne-taupe satin card surface with soft cotton-paper depth */
+.satin-panel {
+  background:
+    radial-gradient(
+      ellipse 88% 44% at 50% 8%,
+      rgba(255, 246, 230, 0.5) 0%,
+      rgba(255, 246, 230, 0) 64%
+    ),
+    radial-gradient(
+      ellipse 92% 48% at 50% 94%,
+      rgba(165, 140, 114, 0.36) 0%,
+      rgba(165, 140, 114, 0) 70%
+    ),
+    linear-gradient(
+      152deg,
+      #e3d5c4 0%,
+      #d9c9b6 32%,
+      #cebba5 68%,
+      #c4b19c 100%
+    );
+}
+
+/* Crisp warm ivory cotton-cardstock surface for the opening double doors */
+.ivory-paper {
+  background:
+    radial-gradient(
+      ellipse 90% 60% at 50% 35%,
+      rgba(255, 253, 248, 0.72) 0%,
+      rgba(244, 236, 224, 0) 72%
+    ),
+    linear-gradient(160deg, #f8f2e8 0%, #f4ece0 55%, #eadec9 100%);
+}
+
+/* Arabic typography rules: never letter-spaced, natural Naskh flow */
+.arabic-text {
+  font-family: var(--font-amiri), "Traditional Arabic", serif;
+  letter-spacing: 0 !important;
+  word-spacing: normal;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.small-caps-label {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.22em;
+}
+
+/* Gentle candle flicker keyframes */
+@keyframes candle-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) translateY(0);
+    opacity: 0.94;
+  }
+  25% {
+    transform: scaleY(1.06) scaleX(0.96) translateY(-0.5px);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.95) scaleX(1.03) translateY(0.4px);
+    opacity: 0.88;
+  }
+  75% {
+    transform: scaleY(1.04) scaleX(0.98) translateY(-0.3px);
+    opacity: 0.97;
+  }
+}
+
+@keyframes candle-halo {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes scroll-cue-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.animate-candle-flicker {
+  animation: candle-flicker 3.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-candle-flicker-delayed {
+  animation: candle-flicker 4.1s ease-in-out 0.9s infinite;
+  transform-origin: center bottom;
+}
+
+.animate-candle-halo {
+  animation: candle-halo 3.8s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue-float 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-candle-flicker,
+  .animate-candle-flicker-delayed,
+  .animate-candle-halo,
+  .animate-scroll-cue {
+    animation: none !important;
+  }
+}
+
+.focus-burgundy:focus-visible {
+  outline: 2px solid var(--burgundy-deep);
+  outline-offset: 3px;
 }

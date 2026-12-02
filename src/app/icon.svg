@@ -1,0 +1,27 @@
+<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4ece0" />
+      <stop offset="100%" stop-color="#d9c9b6" />
+    </linearGradient>
+    <linearGradient id="mono" x1="25%" y1="5%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#6b1d2e" />
+      <stop offset="60%" stop-color="#5a1627" />
+      <stop offset="100%" stop-color="#430e1b" />
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="40" fill="url(#bg)" />
+  <rect x="8" y="8" width="164" height="164" rx="34" stroke="#b89a62" stroke-opacity="0.45" stroke-width="2" />
+  <g transform="translate(18, -14) scale(0.8)">
+    <path
+      d="M 103 22 C 108 18, 117 17, 122 24 C 118 29, 114 34, 113 42 C 112 68, 115 104, 116 138 C 117 156, 114 170, 108 179 C 104 185, 97 187, 94 183 C 98 175, 102 162, 102 142 C 102 106, 99 68, 99 40 C 99 31, 100 25, 103 22 Z"
+      fill="url(#mono)"
+    />
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M 74 63 C 86 63, 94 71, 95 82 C 96 89, 102 91, 112 90 C 124 89, 134 95, 137 107 C 141 124, 129 144, 107 159 C 84 175, 59 188, 49 205 C 45 212, 43 219, 43 224 C 38 214, 38 200, 46 187 C 57 170, 82 155, 102 141 C 118 130, 126 118, 124 107 C 122 99, 113 97, 102 99 C 92 101, 86 105, 76 106 C 61 107, 50 96, 51 82 C 52 70, 62 63, 74 63 Z M 73 73 C 66 73, 62 78, 62 84 C 62 91, 68 96, 75 96 C 82 96, 86 91, 85 84 C 84 77, 79 73, 73 73 Z"
+      fill="url(#mono)"
+    />
+  </g>
+</svg>
