@@ -24,6 +24,15 @@ export function Opening({ isOpen, onComplete }: OpeningProps) {
   const handleOpen = () => {
     if (stage !== "closed") return;
 
+    // Play opening sound clearly on user tap
+    try {
+      const openingAudio = new Audio("/opening-sound.mp4");
+      openingAudio.volume = 1.0;
+      openingAudio.play().catch(() => {});
+    } catch {
+      // Ignore audio errors if blocked
+    }
+
     if (prefersReducedMotion) {
       setStage("done");
       onComplete();

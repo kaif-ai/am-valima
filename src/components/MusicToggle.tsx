@@ -5,21 +5,46 @@ import React, { useEffect, useRef, useState } from "react";
 /**
  * Tiny ambient audio toggle, off by default, rendered only when /public/music.mp3 exists.
  */
-export function MusicToggle() {
+export function MusicToggle({ autoPlay = true }: { autoPlay?: boolean }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const audio = new Audio("/music.mp3");
     audio.loop = true;
-    audio.volume = 0.35;
+    audio.volume = 0.4;
     audioRef.current = audio;
 
+    if (autoPlay) {
+      audio
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
+    }
+
+    const stopAudio = () => {
+      audio.pause();
+      setPlaying(false);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopAudio();
+      }
+    };
+
+    window.addEventListener("pagehide", stopAudio);
+    window.addEventListener("beforeunload", stopAudio);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
+      window.removeEventListener("pagehide", stopAudio);
+      window.removeEventListener("beforeunload", stopAudio);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       audio.pause();
       audioRef.current = null;
     };
-  }, []);
+  }, [autoPlay]);
 
   const toggle = async () => {
     const audio = audioRef.current;
@@ -43,8 +68,8 @@ export function MusicToggle() {
       type="button"
       onClick={toggle}
       aria-pressed={playing}
-      aria-label={playing ? "Pause ambient music" : "Play ambient music"}
-      className="focus-burgundy fixed top-4 right-4 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#5a1627]/30 bg-[#f4ece0]/85 text-[#5a1627] shadow-sm backdrop-blur-sm transition-colors hover:bg-[#f4ece0]"
+      aria-label={playing ? "Turn off music" : "Turn on music"}
+      className="focus-burgundy fixed right-4 bottom-4 z-40 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#5a1627]/30 bg-[#f4ece0]/90 text-[#5a1627] shadow-md backdrop-blur-sm transition-colors hover:bg-[#f4ece0]"
     >
       {playing ? (
         <svg

@@ -54,6 +54,34 @@ export function ScratchDate() {
     setRevealed(true);
   }, []);
 
+  const handleAddToCalendar = useCallback(() => {
+    const location = `${CONTENT.venue.name}, ${CONTENT.venue.address}`;
+    const icsContent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Valima Invitation//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "DTSTART:20261227T153000Z",
+      "DTEND:20261227T183000Z",
+      "SUMMARY:Valima Ceremony",
+      `LOCATION:${location}`,
+      `DESCRIPTION:Valima Ceremony - ${CONTENT.venue.date} at ${CONTENT.venue.time}`,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "valima-ceremony.ics";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }, []);
+
   // Paint the warm champagne-gold metallic foil surface onto the scratch canvas
   useEffect(() => {
     if (isRevealed) return;
@@ -310,14 +338,35 @@ export function ScratchDate() {
           />
         </div>
 
-        {/* Accessible Reveal Button */}
-        {!isRevealed && (
+        {/* Accessible Reveal Button / Add to Calendar */}
+        {!isRevealed ? (
           <button
             type="button"
             onClick={triggerReveal}
             className="focus-burgundy small-caps-label mt-6 cursor-pointer rounded-full border border-[#5a1627]/60 bg-[#f4ece0]/75 px-5 py-2 font-serif text-xs font-bold tracking-[0.22em] text-[#5a1627] transition-colors hover:bg-[#5a1627] hover:text-[#f4ece0]"
           >
             {CONTENT.scratchDate.revealButton}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleAddToCalendar}
+            className="focus-burgundy small-caps-label mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#5a1627]/60 bg-[#f4ece0]/85 px-5 py-2 font-serif text-xs font-bold tracking-[0.18em] text-[#5a1627] shadow-sm transition-colors hover:bg-[#5a1627] hover:text-[#f4ece0]"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Add to Calendar</span>
           </button>
         )}
 

@@ -19,12 +19,12 @@ export function Venue() {
         </h2>
 
         <BurgundyRuleDate className="mt-6">
-          <p className="small-caps-label font-serif text-xs sm:text-[13px] font-semibold tracking-[0.22em] text-[#5a1627]">
+          <p className="small-caps-label font-serif text-sm sm:text-[15px] font-bold tracking-[0.14em] text-[#5a1627]">
             {date}
           </p>
         </BurgundyRuleDate>
 
-        <p className="small-caps-label mt-4 font-serif text-sm font-semibold tracking-[0.24em] text-[#6b1d2e]">
+        <p className="small-caps-label mt-4 font-serif text-[15px] sm:text-base font-bold tracking-[0.16em] text-[#5a1627]">
           {time}
         </p>
 
